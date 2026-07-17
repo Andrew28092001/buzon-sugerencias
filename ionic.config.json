@@ -1,0 +1,7 @@
+{
+  "name": "buzon-sugerencias",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
