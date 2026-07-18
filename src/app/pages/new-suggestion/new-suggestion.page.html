@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nueva sugerencia o queja</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <ion-item>
+      <ion-label position="stacked">Tipo *</ion-label>
+      <ion-select formControlName="type" placeholder="Selecciona una opción">
+        <ion-select-option value="sugerencia">Sugerencia</ion-select-option>
+        <ion-select-option value="queja">Queja</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <p class="error-text" *ngIf="f['type'].invalid && f['type'].touched">
+      Debes seleccionar un tipo.
+    </p>
+
+    <ion-item>
+      <ion-label position="stacked">Asunto *</ion-label>
+      <ion-input formControlName="subject" placeholder="Ej: Wifi de la biblioteca"></ion-input>
+    </ion-item>
+    <p class="error-text" *ngIf="f['subject'].invalid && f['subject'].touched">
+      El asunto es obligatorio y debe tener al menos 5 caracteres.
+    </p>
+
+    <ion-item>
+      <ion-label position="stacked">Descripción *</ion-label>
+      <ion-textarea formControlName="description" rows="4" placeholder="Describe la situación con detalle..."></ion-textarea>
+    </ion-item>
+    <p class="error-text" *ngIf="f['description'].invalid && f['description'].touched">
+      La descripción es obligatoria y debe tener al menos 15 caracteres.
+    </p>
+
+    <ion-item lines="none">
+      <ion-checkbox formControlName="anonymous" slot="start"></ion-checkbox>
+      <ion-label>Enviar de forma anónima</ion-label>
+    </ion-item>
+
+    <ion-button expand="block" type="submit" class="ion-margin-top">
+      Enviar
+    </ion-button>
+  </form>
+</ion-content>

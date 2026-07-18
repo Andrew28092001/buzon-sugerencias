@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Calificar respuesta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ng-container *ngIf="suggestion; else noEncontrado">
+    <h2>{{ suggestion.subject }}</h2>
+    <p>{{ suggestion.description }}</p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <ion-item>
+        <ion-label position="stacked">Calificación (1 a 5) *</ion-label>
+        <ion-select formControlName="rating" placeholder="Selecciona un valor">
+          <ion-select-option value="1">1 - Muy insatisfecho</ion-select-option>
+          <ion-select-option value="2">2 - Insatisfecho</ion-select-option>
+          <ion-select-option value="3">3 - Neutral</ion-select-option>
+          <ion-select-option value="4">4 - Satisfecho</ion-select-option>
+          <ion-select-option value="5">5 - Muy satisfecho</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <p class="error-text" *ngIf="f['rating'].invalid && f['rating'].touched">
+        Debes seleccionar una calificación.
+      </p>
+
+      <ion-item>
+        <ion-label position="stacked">Comentario (opcional)</ion-label>
+        <ion-textarea formControlName="ratingComment" rows="4" placeholder="Cuéntanos más sobre la respuesta recibida..."></ion-textarea>
+      </ion-item>
+
+      <ion-button expand="block" type="submit" class="ion-margin-top">
+        Enviar calificación
+      </ion-button>
+    </form>
+  </ng-container>
+
+  <ng-template #noEncontrado>
+    <p class="ion-text-center">No se encontró el registro solicitado.</p>
+  </ng-template>
+</ion-content>

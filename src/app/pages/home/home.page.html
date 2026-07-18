@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Buzón de sugerencias y quejas</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-segment [value]="filtro" (ionChange)="onSegmentChange($event)">
+      <ion-segment-button value="todas">
+        <ion-label>Todas</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="sugerencia">
+        <ion-label>Sugerencias</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="queja">
+        <ion-label>Quejas</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list *ngIf="filtered.length > 0; else vacio">
+    <ion-item-sliding #slidingItem *ngFor="let item of filtered">
+
+      <ion-item
+        [button]="item.status === 'resuelta'"
+        [detail]="item.status === 'resuelta'"
+        (click)="openItem(item)">
+        <ion-label class="ion-text-wrap">
+          <h2>
+            {{ item.subject }}
+            <ion-badge [color]="item.type === 'queja' ? 'danger' : 'primary'">
+              {{ item.type === 'queja' ? 'Queja' : 'Sugerencia' }}
+            </ion-badge>
+          </h2>
+          <p>{{ item.description }}</p>
+          <p *ngIf="item.anonymous">
+            <ion-icon name="eye-off-outline"></ion-icon> Anónima
+          </p>
+        </ion-label>
+        <ion-badge slot="end" [color]="item.status === 'resuelta' ? 'success' : 'warning'">
+          {{ item.status === 'resuelta' ? 'Resuelta' : 'Pendiente' }}
+        </ion-badge>
+      </ion-item>
+
+      <ion-item-options side="end" *ngIf="item.status === 'pendiente'">
+        <ion-item-option color="success" (click)="resolve(item, slidingItem)">
+          Marcar resuelta
+        </ion-item-option>
+      </ion-item-options>
+
+    </ion-item-sliding>
+  </ion-list>
+
+  <ng-template #vacio>
+    <p class="ion-text-center">No hay registros para este filtro.</p>
+  </ng-template>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="goToNew()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
